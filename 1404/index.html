@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MR PS STORE | PS4 14.04</title>
+  <link rel="icon" href="../icon0.png">
+  <link rel="stylesheet" href="../ui/run.css">
+  <style>
+    .actions-row {
+      margin-top: 18px;
+      display: none;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .actions-row.show { display: flex; }
+    .btn-mrps {
+      display: inline-block;
+      min-width: 170px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: 2px solid #00d9ff;
+      background: linear-gradient(180deg, rgba(15, 42, 75, 0.96), rgba(6, 20, 42, 0.98));
+      color: #ffffff;
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-mrps:hover {
+      border-color: #18f2cf;
+      box-shadow: 0 0 18px rgba(24, 242, 207, 0.35);
+    }
+    .btn-mrps.secondary {
+      border-color: rgba(255, 190, 11, 0.72);
+      color: #ffd75e;
+    }
+    .meter-fill.anim {
+      width: 40%;
+    }
+  </style>
+</head>
+<body data-screen="cache">
+<header class="topbar">
+  <div class="brand"><img src="../icon0.jpeg" alt="MR PS"><span>MR PS STORE</span></div>
+  <div class="online">PS4 14.04 HOST</div>
+</header>
+
+<main id="status-card" class="status-card">
+  <img src="../icon0.jpeg" class="logo" alt="MR PS Store">
+  <div class="mode">MR SHERIF · PS4 14.04</div>
+  <h1 id="friendly-title">جاري التحضير للتشغيل</h1>
+  <p id="friendly-detail">برجاء الانتظار وعدم إغلاق المتصفح.</p>
+  <div class="meter"><div id="cache-fill" class="meter-fill anim"></div></div>
+  <div id="notice" class="notice">يتم تجهيز الملفات في الخلفية تلقائيًا</div>
+  <div id="actions" class="actions-row">
+    <button type="button" id="btn-reload" class="btn-mrps">إعادة التحميل</button>
+    <a href="../index.html" class="btn-mrps secondary">الرجوع للرئيسية</a>
+  </div>
+  <div id="msgs" style="display:none"></div>
+  <div id="state"></div>
+  <pre id="out"></pre>
+</main>
+
+<footer class="footer">
+  <div>Call: <b>01090515197</b> &nbsp;|&nbsp; WhatsApp: <b>01550487753</b></div>
+  <div>Designed by: <span>@Mr Sherif</span> | A special thanks to: <span>♥ @Abo omar</span> &amp; <span>@Eng/Sherif Aref ♥</span></div>
+  <small>Engine host: MR PS Store. · Thanks to all original developers.</small>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var card = document.getElementById("status-card");
+  var title = document.getElementById("friendly-title");
+  var detail = document.getElementById("friendly-detail");
+  var fill = document.getElementById("cache-fill");
+  var notice = document.getElementById("notice");
+  var actions = document.getElementById("actions");
+  var btnReload = document.getElementById("btn-reload");
+  var launched = false;
+
+  btnReload.onclick = function () {
+    location.reload();
+  };
+
+  function setUI(t, d, mode, pct, note) {
+    title.textContent = t;
+    detail.textContent = d;
+    card.className = "status-card" + (mode ? " " + mode : "");
+    if (typeof pct === "number") {
+      fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+    if (note) notice.textContent = note;
+  }
+
+  function launchNow() {
+    if (launched) return;
+    launched = true;
+    var raw = location.search || location.hash.slice(1);
+    var options = new URLSearchParams(raw);
+    if (!options.get("payload")) {
+      options.set("payload", "goldhen");
+    }
+    setUI(
+      "جاري الآن تهكير جهازك",
+      "برجاء الانتظار وعدم إغلاق المتصفح.",
+      "",
+      100,
+      "لا تغلق المتصفح أثناء التشغيل"
+    );
+    var q = options.toString();
+    setTimeout(function () {
+      location.replace("load.html" + (q ? "#" + q : ""));
+    }, 350);
+  }
+
+  var ac = window.applicationCache;
+
+  function onDownloading() {
+    setUI(
+      "جاري تجهيز ملفات الأوفلاين",
+      "يتم حفظ ملفات إصدار 14.04 للعمل دون اتصال.",
+      "",
+      10,
+      "لا تغلق المتصفح حتى يكتمل التجهيز"
+    );
+  }
+
+  function onProgress(e) {
+    if (e && e.total) {
+      var p = Math.round((e.loaded / e.total) * 100);
+      setUI(
+        "جاري تجهيز ملفات الأوفلاين",
+        "تم تجهيز " + p + "%",
+        "",
+        p,
+        "لا تغلق المتصفح حتى يكتمل التجهيز"
+      );
+    }
+  }
+
+  function onReady() {
+    launchNow();
+  }
+
+  function onUpdateReady() {
+    try { ac.swapCache(); } catch (e) {}
+    setUI(
+      "تم تحديث ملفات التشغيل",
+      "جاري إعادة تحميل الصفحة تلقائيًا...",
+      "success",
+      100,
+      "تم التحديث بنجاح"
+    );
+    actions.className = "actions-row show";
+    setTimeout(function () {
+      location.reload();
+    }, 900);
+  }
+
+  function onError() {
+    if (ac && ac.status === ac.IDLE) {
+      launchNow();
+      return;
+    }
+    launchNow();
+  }
+
+  if (!ac) {
+    launchNow();
+  } else {
+    ac.addEventListener("downloading", onDownloading, false);
+    ac.addEventListener("progress", onProgress, false);
+    ac.addEventListener("cached", onReady, false);
+    ac.addEventListener("noupdate", onReady, false);
+    ac.addEventListener("updateready", onUpdateReady, false);
+    ac.addEventListener("error", onError, false);
+    ac.addEventListener("obsolete", onError, false);
+
+    if (ac.status === ac.UPDATEREADY) onUpdateReady();
+    else if (ac.status === ac.IDLE) onReady();
+    else if (ac.status === ac.DOWNLOADING) onDownloading();
+    else if (!navigator.onLine || ac.status === ac.OBSOLETE) onError();
+    else {
+      setUI(
+        "جاري التحضير للتشغيل",
+        "برجاء الانتظار وعدم إغلاق المتصفح.",
+        "",
+        30,
+        "يتم التحقق من الملفات في الخلفية"
+      );
+    }
+  }
+})();
+</script>
+</body>
+</html>
