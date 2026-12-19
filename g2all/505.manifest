@@ -1,0 +1,12 @@
+CACHE MANIFEST
+# MR PS Store - rev 4 (ps4-lite)
+
+CACHE:
+style.css
+../mrps-home-bg.jpg
+goldhen_2.4b19.bin
+index.html
+505/exploit.js
+
+NETWORK:
+*
