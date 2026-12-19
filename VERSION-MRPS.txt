@@ -1,0 +1,2 @@
+MR PS Store - build with the wobkot engine (GamerHack).
+Deployed 2026-12-12. Marker file for deployment verification.
