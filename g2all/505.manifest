@@ -1,0 +1,12 @@
+CACHE MANIFEST
+# MR PS Store - rev 8 (full-bg)
+
+CACHE:
+style.css
+../mrps-home-bg.jpg
+goldhen_2.4b19.bin
+index.html
+505/exploit.js
+
+NETWORK:
+*
