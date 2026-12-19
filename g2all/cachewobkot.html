@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html manifest="wobkot.manifest">
+<head>
+<title>MR PS Store | PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host</title>
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+</script>
+<h1>MR PS Store — PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host</h1>
+<hr>
+<div class="mrps-hero"><img class="mrps-logo" src="logo.jpg" alt="MR PS Store"><div class="mrps-brand">MR PS STORE</div><div class="mrps-sub">Swap, shop, fix nonstop</div></div>
+<h1 id=msgs>Starting Cache Installation...</h1>
+<div class="mrps-credit"><div>Call: <b>01090515197</b> &nbsp;|&nbsp; WhatsApp: <b>01550487753</b></div><div>Designed by: <span>@Mr Sherif</span> | A special thanks to: <span>♥ @Abo omar</span> &amp; <span>@Eng/Sherif Aref ♥</span></div><small>Engine host: Mr PS Store. · Thanks to all original developers.</small></div>
+</body>
+</html>
