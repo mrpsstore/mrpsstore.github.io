@@ -1,0 +1,12 @@
+CACHE MANIFEST
+# MR PS Store - rev 11 (minimal-clean)
+
+CACHE:
+style.css
+logo.jpg
+goldhen_2.4b19.bin
+index.html
+505/exploit.js
+
+NETWORK:
+*
